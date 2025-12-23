@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Product Taken Prediction</title>
+    <style>
+        body { font-family: Arial; background:#f2f2f2; }
+        .container {
+            width: 650px;
+            margin: auto;
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+        }
+        h2 { text-align:center; }
+        label { font-weight:bold; }
+        input, select {
+            width: 100%;
+            padding: 8px;
+            margin-bottom: 10px;
+        }
+        button {
+            width: 100%;
+            background: #007bff;
+            color: white;
+            padding: 10px;
+            font-size: 16px;
+            border: none;
+            cursor: pointer;
+        }
+        .result {
+            text-align: center;
+            margin-top: 20px;
+        }
+        img {
+            width: 300px;
+            margin-top: 10px;
+        }
+    </style>
+</head>
+
+<body>
+<div class="container">
+
+<h2>🧳 Product Taken Prediction</h2>
+
+<form method="POST">
+
+<label>Age</label>
+<input type="number" name="Age" required>
+
+<label>Type of Contact</label>
+<select name="TypeofContact">
+    <option>Self Enquiry</option>
+    <option>Company Invited</option>
+</select>
+
+<label>City Tier</label>
+<select name="CityTier">
+    <option>1</option><option>2</option><option>3</option>
+</select>
+
+<label>Duration Of Pitch</label>
+<input type="number" name="DurationOfPitch">
+
+<label>Occupation</label>
+<select name="Occupation">
+    <option>Salaried</option>
+    <option>Small Business</option>
+    <option>Large Business</option>
+    <option>Free Lancer</option>
+</select>
+
+<label>Gender</label>
+<select name="Gender">
+    <option>Male</option>
+    <option>Female</option>
+</select>
+
+<label>Number Of Followups</label>
+<input type="number" name="NumberOfFollowups">
+
+<label>Product Pitched</label>
+<select name="ProductPitched">
+    <option>Basic</option>
+    <option>Standard</option>
+    <option>Deluxe</option>
+    <option>Super Deluxe</option>
+    <option>King</option>
+</select>
+
+<label>Preferred Property Star</label>
+<select name="PreferredPropertyStar">
+    <option>3</option><option>4</option><option>5</option>
+</select>
+
+<label>Marital Status</label>
+<select name="MaritalStatus">
+    <option>Unmarried</option>
+    <option>Married</option>
+    <option>Divorced</option>
+</select>
+
+<label>Number Of Trips</label>
+<input type="number" name="NumberOfTrips">
+
+<label>Passport</label>
+<select name="Passport"><option>0</option><option>1</option></select>
+
+<label>Pitch Satisfaction Score</label>
+<select name="PitchSatisfactionScore">
+    <option>1</option><option>2</option><option>3</option><option>4</option><option>5</option>
+</select>
+
+<label>Own Car</label>
+<select name="OwnCar"><option>0</option><option>1</option></select>
+
+<label>Designation</label>
+<select name="Designation">
+    <option>Executive</option>
+    <option>Manager</option>
+    <option>Senior Manager</option>
+    <option>AVP</option>
+    <option>VP</option>
+</select>
+
+<label>Monthly Income</label>
+<input type="number" name="MonthlyIncome">
+
+<label>Total Visiting</label>
+<input type="number" name="TotalVisiting">
+
+<button type="submit">Predict</button>
+</form>
+
+{% if prediction %}
+<div class="result">
+    <h3>{{ prediction }}</h3>
+    <p><strong>Confidence:</strong> {{ confidence }}%</p>
+    <img src="{{ chart_path }}">
+</div>
+{% endif %}
+
+</div>
+</body>
+</html>
